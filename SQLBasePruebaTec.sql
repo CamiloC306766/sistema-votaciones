@@ -1,0 +1,24 @@
+CREATE DATABASE votaciones
+
+USE votaciones
+
+
+CREATE TABLE Voter (
+id INT NOT NULL IDENTITY (1 , 1) PRIMARY KEY,
+name VARCHAR (100) NOT NULL,
+email VARCHAR (100) NOT NULL UNIQUE,
+has_voted BIT DEFAULT 0
+)
+
+CREATE TABLE Candidate(
+id INT NOT NULL IDENTITY (1,1) PRIMARY KEY,
+name VARCHAR (100) NOT NULL,
+party VARCHAR (100),
+votes INT DEFAULT 0,
+)
+
+CREATE TABLE votes (
+id INT NOT NULL IDENTITY (1,1) PRIMARY KEY,
+voter_id INT NOT NULL FOREIGN KEY (voter_id) REFERENCES Voter (id),
+candidate_id INT NOT NULL FOREIGN KEY (candidate_id) REFERENCES Candidate (id)
+)
